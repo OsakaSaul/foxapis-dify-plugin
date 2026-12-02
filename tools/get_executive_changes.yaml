@@ -1,0 +1,94 @@
+identity:
+  name: get_executive_changes
+  author: foxapis
+  label:
+    en_US: "Get executive changes"
+description:
+  human:
+    en_US: "Appointments and departures reported on SEC Form 8-K Item 5.02, one record per filing, newest first. Search by company, person, CIK or dates. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "Appointments and departures reported on SEC Form 8-K Item 5.02, one record per filing, newest first. Search by company, person, CIK or dates. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: accession
+    type: string
+    required: false
+    label:
+      en_US: "Accession"
+    human_description:
+      en_US: "Exact: one Form 8-K by its accession number. Send it alone. (text)"
+    llm_description: "Exact: one Form 8-K by its accession number. Send it alone. (text)"
+    form: llm
+  - name: cik
+    type: number
+    required: false
+    label:
+      en_US: "Cik"
+    human_description:
+      en_US: "SEC CIK number: that company only."
+    llm_description: "SEC CIK number: that company only."
+    form: llm
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Words from the company name; every word must appear as a whole word. (text)"
+    llm_description: "Words from the company name; every word must appear as a whole word. (text)"
+    form: llm
+  - name: person
+    type: string
+    required: false
+    label:
+      en_US: "Person"
+    human_description:
+      en_US: "The person's first and last name; every word must appear as a whole word. (text)"
+    llm_description: "The person's first and last name; every word must appear as a whole word. (text)"
+    form: llm
+  - name: filed_from
+    type: string
+    required: false
+    label:
+      en_US: "Filed from"
+    human_description:
+      en_US: "Filings filed on or after this date (YYYY-MM-DD). (text)"
+    llm_description: "Filings filed on or after this date (YYYY-MM-DD). (text)"
+    form: llm
+  - name: filed_to
+    type: string
+    required: false
+    label:
+      en_US: "Filed to"
+    human_description:
+      en_US: "Filings filed on or before this date (YYYY-MM-DD). (text)"
+    llm_description: "Filings filed on or before this date (YYYY-MM-DD). (text)"
+    form: llm
+  - name: include_unconfirmed
+    type: boolean
+    required: false
+    label:
+      en_US: "Include unconfirmed"
+    human_description:
+      en_US: "Also return changes whose name or role the filing sentence alone does not confirm. Each is marked confirmed_from_filing_text: false."
+    llm_description: "Also return changes whose name or role the filing sentence alone does not confirm. Each is marked confirmed_from_filing_text: false."
+    form: llm
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Page"
+    llm_description: "Page"
+    form: llm
+  - name: page_size
+    type: number
+    required: false
+    label:
+      en_US: "Page size"
+    human_description:
+      en_US: "Most filings to return. You pay for each one returned."
+    llm_description: "Most filings to return. You pay for each one returned."
+    form: llm
+extra:
+  python:
+    source: tools/get_executive_changes.py

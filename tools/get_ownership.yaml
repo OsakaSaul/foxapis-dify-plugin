@@ -1,0 +1,40 @@
+identity:
+  name: get_ownership
+  author: foxapis
+  label:
+    en_US: "Who holds a public company"
+description:
+  human:
+    en_US: "Who holds a US public company, from its SEC filings. Give one of CIK, ticker or company name. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "Who holds a US public company, from its SEC filings. Give one of CIK, ticker or company name. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: sec_cik
+    type: number
+    required: false
+    label:
+      en_US: "Sec cik"
+    human_description:
+      en_US: "Exact: the company's SEC CIK number."
+    llm_description: "Exact: the company's SEC CIK number."
+    form: llm
+  - name: ticker
+    type: string
+    required: false
+    label:
+      en_US: "Ticker"
+    human_description:
+      en_US: "Exact: the ticker the SEC's list gives the company today. (text)"
+    llm_description: "Exact: the ticker the SEC's list gives the company today. (text)"
+    form: llm
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Words from the company name; every word must appear as a whole word. Several matches return the list, free. (text)"
+    llm_description: "Words from the company name; every word must appear as a whole word. Several matches return the list, free. (text)"
+    form: llm
+extra:
+  python:
+    source: tools/get_ownership.py

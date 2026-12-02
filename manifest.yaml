@@ -1,0 +1,29 @@
+version: 0.1.0
+type: plugin
+author: foxapis
+name: foxapis
+label:
+  en_US: FoxAPIs
+description:
+  en_US: "Company and people data from one key: work emails, SEC Form D raises, layoff records, executive changes, vendor risk and ownership."
+icon: icon.svg
+resource:
+  memory: 134217728
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/foxapis.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-02T00:00:00.000000Z
+privacy: PRIVACY.md
+verified: false

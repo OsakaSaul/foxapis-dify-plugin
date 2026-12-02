@@ -1,0 +1,85 @@
+identity:
+  name: list_layoffs
+  author: foxapis
+  label:
+    en_US: "List layoff records"
+description:
+  human:
+    en_US: "A list of US layoff records, newest first: state layoff (WARN) notices and SEC 8-K Item 2.05 filings. Filter by state, company, dates and smallest headcount. Each row has its date and source link. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "A list of US layoff records, newest first: state layoff (WARN) notices and SEC 8-K Item 2.05 filings. Filter by state, company, dates and smallest headcount. Each row has its date and source link. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: state
+    type: string
+    required: false
+    label:
+      en_US: "State"
+    human_description:
+      en_US: "Two-letter US state, for example CA. Returns state layoff notices only. (text)"
+    llm_description: "Two-letter US state, for example CA. Returns state layoff notices only. (text)"
+    form: llm
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Part of the company name as filed; at least 2 characters. (text)"
+    llm_description: "Part of the company name as filed; at least 2 characters. (text)"
+    form: llm
+  - name: date_from
+    type: string
+    required: false
+    label:
+      en_US: "Date from"
+    human_description:
+      en_US: "Notice or filing date on or after (YYYY-MM-DD). (text)"
+    llm_description: "Notice or filing date on or after (YYYY-MM-DD). (text)"
+    form: llm
+  - name: date_to
+    type: string
+    required: false
+    label:
+      en_US: "Date to"
+    human_description:
+      en_US: "Notice or filing date on or before (YYYY-MM-DD). (text)"
+    llm_description: "Notice or filing date on or before (YYYY-MM-DD). (text)"
+    form: llm
+  - name: min_employees
+    type: number
+    required: false
+    label:
+      en_US: "Min employees"
+    human_description:
+      en_US: "Only records stating at least this many employees."
+    llm_description: "Only records stating at least this many employees."
+    form: llm
+  - name: source
+    type: string
+    required: false
+    label:
+      en_US: "Source"
+    human_description:
+      en_US: "warn for state notices only, sec_8k for company filings only. Leave out for both. (text)"
+    llm_description: "warn for state notices only, sec_8k for company filings only. Leave out for both. (text)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Most rows to return. You pay for rows returned, in blocks of 10."
+    llm_description: "Most rows to return. You pay for rows returned, in blocks of 10."
+    form: llm
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from the previous page, sent with the same filters. (text)"
+    llm_description: "next_cursor from the previous page, sent with the same filters. (text)"
+    form: llm
+extra:
+  python:
+    source: tools/list_layoffs.py

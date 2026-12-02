@@ -1,0 +1,31 @@
+identity:
+  name: find_email
+  author: foxapis
+  label:
+    en_US: "Find a work email"
+description:
+  human:
+    en_US: "Find the best email for a person at a company domain, with its check result: verified, risky or invalid. Charged only when an email is found. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "Find the best email for a person at a company domain, with its check result: verified, risky or invalid. Charged only when an email is found. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: website
+    type: string
+    required: true
+    label:
+      en_US: "Website"
+    human_description:
+      en_US: "Website"
+    llm_description: "Website"
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "Name"
+    human_description:
+      en_US: "Name (text)"
+    llm_description: "Name (text)"
+    form: llm
+extra:
+  python:
+    source: tools/find_email.py

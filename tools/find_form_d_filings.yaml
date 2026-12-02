@@ -1,0 +1,22 @@
+identity:
+  name: find_form_d_filings
+  author: foxapis
+  label:
+    en_US: "Free: find Form D filings by company name"
+description:
+  human:
+    en_US: "Free, no key. Free."
+  llm: "Free, no key. Free."
+parameters:
+  - name: company
+    type: string
+    required: true
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Words from the company name, at least one of three letters or more"
+    llm_description: "Words from the company name, at least one of three letters or more"
+    form: llm
+extra:
+  python:
+    source: tools/find_form_d_filings.py

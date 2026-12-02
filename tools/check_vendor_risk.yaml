@@ -1,0 +1,40 @@
+identity:
+  name: check_vendor_risk
+  author: foxapis
+  label:
+    en_US: "Check a vendor"
+description:
+  human:
+    en_US: "Dated, sourced warning signs about the company behind a service: layoffs, time since the last Form D, executive departures, an acquisition, and silence on its public changelog. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "Dated, sourced warning signs about the company behind a service: layoffs, time since the last Form D, executive departures, an acquisition, and silence on its public changelog. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: domain
+    type: string
+    required: false
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "The company's website domain, for example twilio.com. (text)"
+    llm_description: "The company's website domain, for example twilio.com. (text)"
+    form: llm
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "The company's legal or trading name, for example Twilio. Send it with the domain for the most checks. (text)"
+    llm_description: "The company's legal or trading name, for example Twilio. Send it with the domain for the most checks. (text)"
+    form: llm
+  - name: cik
+    type: number
+    required: false
+    label:
+      en_US: "Cik"
+    human_description:
+      en_US: "SEC CIK number."
+    llm_description: "SEC CIK number."
+    form: llm
+extra:
+  python:
+    source: tools/check_vendor_risk.py

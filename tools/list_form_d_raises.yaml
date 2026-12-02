@@ -1,0 +1,112 @@
+identity:
+  name: list_form_d_raises
+  author: foxapis
+  label:
+    en_US: "List Form D raises"
+description:
+  human:
+    en_US: "A list of SEC Form D filings (private raises), newest first. Filter by state, industry, amount, filing dates and first-time filers. Each row has the filed amounts and a source link. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "A list of SEC Form D filings (private raises), newest first. Filter by state, industry, amount, filing dates and first-time filers. Each row has the filed amounts and a source link. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: state
+    type: string
+    required: false
+    label:
+      en_US: "State"
+    human_description:
+      en_US: "The filer's state, for example CA (SEC two-character code). (text)"
+    llm_description: "The filer's state, for example CA (SEC two-character code). (text)"
+    form: llm
+  - name: industry
+    type: string
+    required: false
+    label:
+      en_US: "Industry"
+    human_description:
+      en_US: "Form D industry group, exact words, for example Biotechnology or Other Technology. (text)"
+    llm_description: "Form D industry group, exact words, for example Biotechnology or Other Technology. (text)"
+    form: llm
+  - name: amount_min
+    type: number
+    required: false
+    label:
+      en_US: "Amount min"
+    human_description:
+      en_US: "Smallest amount in US dollars."
+    llm_description: "Smallest amount in US dollars."
+    form: llm
+  - name: amount_max
+    type: number
+    required: false
+    label:
+      en_US: "Amount max"
+    human_description:
+      en_US: "Largest amount in US dollars."
+    llm_description: "Largest amount in US dollars."
+    form: llm
+  - name: amount_field
+    type: string
+    required: false
+    label:
+      en_US: "Amount field"
+    human_description:
+      en_US: "Which filed figure amount_min and amount_max apply to: sold so far, or the offering size."
+    llm_description: "Which filed figure amount_min and amount_max apply to: sold so far, or the offering size."
+    form: llm
+  - name: date_from
+    type: string
+    required: false
+    label:
+      en_US: "Date from"
+    human_description:
+      en_US: "Filed on or after (YYYY-MM-DD). Default: 30 days before date_to. (text)"
+    llm_description: "Filed on or after (YYYY-MM-DD). Default: 30 days before date_to. (text)"
+    form: llm
+  - name: date_to
+    type: string
+    required: false
+    label:
+      en_US: "Date to"
+    human_description:
+      en_US: "Filed on or before (YYYY-MM-DD). Default: today. One search covers at most 93 days. (text)"
+    llm_description: "Filed on or before (YYYY-MM-DD). Default: today. One search covers at most 93 days. (text)"
+    form: llm
+  - name: first_time_only
+    type: boolean
+    required: false
+    label:
+      en_US: "First time only"
+    human_description:
+      en_US: "Only new filings from filers with no earlier Form D in our records."
+    llm_description: "Only new filings from filers with no earlier Form D in our records."
+    form: llm
+  - name: include_amendments
+    type: boolean
+    required: false
+    label:
+      en_US: "Include amendments"
+    human_description:
+      en_US: "Also return amendments (Form D/A)."
+    llm_description: "Also return amendments (Form D/A)."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Most rows to return. You pay for rows returned, in blocks of 10."
+    llm_description: "Most rows to return. You pay for rows returned, in blocks of 10."
+    form: llm
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: "Cursor"
+    human_description:
+      en_US: "next_cursor from the previous page, sent with the same filters. (text)"
+    llm_description: "next_cursor from the previous page, sent with the same filters. (text)"
+    form: llm
+extra:
+  python:
+    source: tools/list_form_d_raises.py

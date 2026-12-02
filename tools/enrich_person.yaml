@@ -1,0 +1,67 @@
+identity:
+  name: enrich_person
+  author: foxapis
+  label:
+    en_US: "Enrich a person"
+description:
+  human:
+    en_US: "Resolve a person to verified contact details and identity from a name and company or a profile link. Paid per call in credits; see https://foxapis.com/pricing."
+  llm: "Resolve a person to verified contact details and identity from a name and company or a profile link. Paid per call in credits; see https://foxapis.com/pricing."
+parameters:
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: "Name"
+    human_description:
+      en_US: "Name"
+    llm_description: "Name"
+    form: llm
+  - name: company
+    type: string
+    required: false
+    label:
+      en_US: "Company"
+    human_description:
+      en_US: "Company (text)"
+    llm_description: "Company (text)"
+    form: llm
+  - name: linkedin_url
+    type: string
+    required: false
+    label:
+      en_US: "Linkedin url"
+    human_description:
+      en_US: "Linkedin url (text)"
+    llm_description: "Linkedin url (text)"
+    form: llm
+  - name: twitter_handle
+    type: string
+    required: false
+    label:
+      en_US: "Twitter handle"
+    human_description:
+      en_US: "Twitter handle (text)"
+    llm_description: "Twitter handle (text)"
+    form: llm
+  - name: domain
+    type: string
+    required: false
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "Domain (text)"
+    llm_description: "Domain (text)"
+    form: llm
+  - name: mode
+    type: string
+    required: false
+    label:
+      en_US: "Mode"
+    human_description:
+      en_US: "Mode"
+    llm_description: "Mode"
+    form: llm
+extra:
+  python:
+    source: tools/enrich_person.py

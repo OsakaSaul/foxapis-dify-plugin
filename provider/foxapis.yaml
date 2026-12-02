@@ -1,0 +1,32 @@
+identity:
+  author: foxapis
+  name: foxapis
+  label:
+    en_US: FoxAPIs
+  description:
+    en_US: "Company and people data: work emails, Form D raises, layoffs, executive changes, vendor risk and ownership."
+  icon: icon.svg
+credentials_for_provider:
+  foxapis_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: FoxAPIs key
+    placeholder:
+      en_US: fxp_live_...
+    help:
+      en_US: Get a free key
+      url: https://foxapis.com/trial
+tools:
+  - tools/enrich_person.yaml
+  - tools/find_email.yaml
+  - tools/list_form_d_raises.yaml
+  - tools/list_layoffs.yaml
+  - tools/get_executive_changes.yaml
+  - tools/check_vendor_risk.yaml
+  - tools/get_ownership.yaml
+  - tools/find_form_d_filings.yaml
+  - tools/find_warn_notices.yaml
+extra:
+  python:
+    source: provider/foxapis.py
